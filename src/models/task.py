@@ -4,12 +4,13 @@ from dataclasses import dataclass, field, fields
 from datetime import datetime
 import uuid
 from .user import User
+from .mixins import UpdateMixin
 
 # from .tag import Tag
 
 
 @dataclass
-class Task:
+class Task(UpdateMixin):
     name: str
     deadline: datetime | None = None
     is_closed: bool = False
@@ -20,14 +21,3 @@ class Task:
 
     def assign(self, user: User):
         self.assignee_id = user.id_
-
-    def update(self, **kwargs):
-        editable = {f.name for f in fields(self)} - {"id_"}
-        unknown = set(kwargs) - editable
-        if unknown:
-            raise TypeError(f"Нельзя изменить поля: {', '.join(sorted(unknown))}")
-
-        for name, value in kwargs.items():
-            if value is not None:
-                setattr(self, name, value)
-        return self

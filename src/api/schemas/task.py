@@ -9,12 +9,12 @@ class TaskSchema(BaseModel):
     is_closed: bool = False
     deadline: datetime | None = None
     assignee_id: uuid.UUID | None = None
-    tags: list[uuid.UUID] | None = None
+    tags: list[str] | None = None
 
     model_config = ConfigDict(extra="forbid")
 
     @field_serializer("tags")
-    def serialize_tags(self, tags: list[uuid.UUID]) -> list[str]:
+    def serialize_tags(self, tags: list[str]) -> list[str]:
         return [str(tag) for tag in tags]
 
 

@@ -14,6 +14,7 @@ class UserFactory(factory.Factory):
     is_blocked = factory.Faker("boolean")
     email = factory.Faker("email")
     id_ = factory.LazyFunction(uuid.uuid4)
+    is_deleted = factory.Faker("boolean")
 
 
 class UserAlchemyFactory(UserFactory, factory.alchemy.SQLAlchemyModelFactory):

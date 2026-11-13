@@ -1,9 +1,11 @@
 from abc import abstractmethod
 
+from pydantic._internal import _generate_schema
 from sqlalchemy import select, and_
 from sqlalchemy.orm import Session
 from typing import Type
 
+from src.exceptions import EntityNotFound
 from src.adapters.base import Mapper
 from src.database.models import Base
 from src.repositories.base import BaseRepository
@@ -31,31 +33,57 @@ class AlchemyRepository(BaseRepository):
         if commit:
             self.session.commit()
 
+    def get_all(self) -> list:
+        return self.filter()
+
     def get_by_id(self, id_: str) -> Entity | None:
         model = self.session.get(self.model_class, id_)
 
-        if not model:
-            return None
-
-        if hasattr(model, "is_deleted") and model.is_deleted:
-            return None
+        if not model or model.is_deleted:
+            raise EntityNotFound(self.model_class.__name__, id_)
 
         return self.mapper.to_entity(model)
 
-    # TODO: Подумать над None и False
+    def update(self, entity: Entity, commit: bool = False):
+        model = self.session.get(self.model_class, entity.id_)
+        if not model:
+            raise EntityNotFound(self.model_class.__name__, entity.id_)
+        self.mapper.update_model(entity=entity, model=model)
+        if commit:
+            self.session.commit()
+        return entity
+
     def filter(self, is_deleted: bool | None = None, **kwargs):
-        if not hasattr(self.model_class, "is_deleted"):
 
         stmt = select(self.model_class)
-        filters = []
-        kwargs["is_deleted"] = is_deleted
 
-        for column_name, value in kwargs.items():
-            column = getattr(AlchemyTask, column_name)
-            filters.append(column==value)
-
+        self._add_has_deleted_to_kwargs(is_deleted, kwargs)
+        filters = self._generate_filters(kwargs)
         if filters:
             stmt = stmt.where(and_(*filters))
+
         result = self.session.execute(stmt)
         models = result.scalars().all()
-        return TaskMapper.many_to_entity(models)
+        return self.mapper.many_to_entities(models)
+
+    def delete(self, id_: str):
+        model = self.session.get(self.model_class, id_)
+        if not model or model.is_deleted:
+            return False
+        model.is_deleted = True
+        self.session.commit()
+        return True
+
+    def _generate_filters(self, kwargs: dict) -> list:
+        filters = []
+        for column_name, value in kwargs.items():
+            column = getattr(self.model_class, column_name)
+            filters.append(column==value)
+        return filters
+
+    def _add_has_deleted_to_kwargs(self, is_deleted: bool | None, filters: dict):
+
+        if is_deleted is not None:
+            filters["is_deleted"] = is_deleted
+        else:
+            filters["is_deleted"] = False

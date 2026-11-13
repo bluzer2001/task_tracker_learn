@@ -1,10 +1,12 @@
 import pytest
+from starlette.testclient import TestClient
 
 from src.database.models import Base
 from tests.session_for_test import engine, session_factory
 
 from src.repositories import UserAlchemyRepository, TaskAlchemyRepository
 from src.service import TaskAssignmentService, EmailService
+from src.api.app import app
 
 
 @pytest.fixture(autouse=True, scope="session")
@@ -13,6 +15,10 @@ def setup_database():
     yield
     Base.metadata.drop_all(engine)
 
+@pytest.fixture
+def api_client():
+    with TestClient(app) as client:
+        yield client
 
 @pytest.fixture
 def session():

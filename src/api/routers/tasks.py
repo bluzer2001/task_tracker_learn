@@ -1,16 +1,14 @@
 import uuid
 
-from fastapi import HTTPException, status, APIRouter, Depends
+from fastapi import status, APIRouter, Depends
 
-from src.exceptions import TaskNotFoundError
 from src.api.dependencies import get_task_service
 from src.api.schemas import TaskUpdateSchema, TaskCreateSchema, TaskDetailsSchema
 from src.service.tasks import TasksService
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
-    
-    
+
 @router.get("/", response_model=list[TaskDetailsSchema])
 def read_tasks(is_closed: bool | None = None, service: TasksService = Depends(get_task_service)):
     return service.get_tasks(is_closed=is_closed)

@@ -1,1 +1,1 @@
-from .tasks import task_not_found_handler
+from .not_found import entity_not_found_handler

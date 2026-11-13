@@ -1,8 +1,8 @@
 from fastapi import FastAPI, Depends
 
-from .handlers import task_not_found_handler
+from .handlers import entity_not_found_handler
 from .routers import task_router, user_router
-from src.exceptions import TaskNotFoundError
+from src.exceptions import EntityNotFound
 
 app = FastAPI()
 
@@ -12,7 +12,7 @@ routers = [
 ]
 
 handlers = {
-    TaskNotFoundError: task_not_found_handler
+    EntityNotFound: entity_not_found_handler
 }
 
 for router in routers:
