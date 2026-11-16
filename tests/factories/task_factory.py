@@ -18,7 +18,7 @@ class TaskFactory(factory.Factory):
     tags = factory.Faker("pylist", allowed_types=[str])
     id_ = factory.Faker("uuid4")
     assignee_id = factory.LazyAttribute(lambda _: UserFactory().id_)
-    is_deleted = factory.Faker("boolean")
+    is_deleted = False
 
 
 class TaskAlchemyFactory(TaskFactory, factory.alchemy.SQLAlchemyModelFactory):

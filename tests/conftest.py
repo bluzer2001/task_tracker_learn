@@ -11,6 +11,7 @@ from src.api.app import app
 
 @pytest.fixture(autouse=True, scope="session")
 def setup_database():
+    Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     yield
     Base.metadata.drop_all(engine)
