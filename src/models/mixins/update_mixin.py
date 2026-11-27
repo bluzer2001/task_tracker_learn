@@ -1,7 +1,7 @@
 from dataclasses import fields
 
-class UpdateMixin:
 
+class UpdateMixin:
     def update(self, **kwargs):
         editable = {f.name for f in fields(self)} - {"id_"}
         unknown = set(kwargs) - editable

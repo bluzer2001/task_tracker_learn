@@ -5,8 +5,12 @@ from src.models import Retriable
 
 
 class Worker(ABC):
-
-    def __init__(self, queue: RedisNotificationsQueue, dead_queue: RedisNotificationsQueue, service):
+    def __init__(
+        self,
+        queue: RedisNotificationsQueue,
+        dead_queue: RedisNotificationsQueue,
+        service,
+    ):
         self.queue = queue
         self.dead_queue = dead_queue
         self.service = service
@@ -16,17 +20,15 @@ class Worker(ABC):
         pass
 
     def _retry_send_message(self, model: Retriable, error: str):
-            if model.retries < 3:
-                self._give_message_another_try(model)
-            else:
-                self._send_message_to_dead_queue(model, error)
+        if model.retries < 3:
+            self._give_message_another_try(model)
+        else:
+            self._send_message_to_dead_queue(model, error)
 
     def _give_message_another_try(self, model: Retriable):
         model.retries += 1
         self.queue.publish(model)
-        print(
-            f"Не удалось отправить сообщение, отправляем обратно в очередь"
-        )
+        print(f"Не удалось отправить сообщение, отправляем обратно в очередь")
 
     def _send_message_to_dead_queue(self, model: Retriable, error: str):
         print(f"Ошибка, отмена отправки уведомления ")

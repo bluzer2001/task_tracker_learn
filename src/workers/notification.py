@@ -12,7 +12,6 @@ logger = logging.getLogger(__name__)
 
 
 class NotificationWorker(Worker):
-
     def run(self):
         logger.info("Worker запущен")
         while True:
@@ -26,7 +25,6 @@ class NotificationWorker(Worker):
             else:
                 logger.info("Успешно отправили")
                 self.queue.ack(model)
-
 
             # try:
             #     self.service.send(model)

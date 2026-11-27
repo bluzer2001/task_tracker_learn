@@ -1,7 +1,7 @@
 from src.repositories.tasks import TaskBaseRepository
 
-class TaskFakeRepository(TaskBaseRepository):
 
+class TaskFakeRepository(TaskBaseRepository):
     def save(self, *args, **kwargs):
         pass
 

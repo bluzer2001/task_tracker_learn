@@ -2,8 +2,8 @@ from src.exceptions.base import EntityNotFound
 from src.models import User
 from src.repositories import UserAlchemyRepository
 
-class UserService:
 
+class UserService:
     def __init__(self, repository: UserAlchemyRepository):
         self.repository = repository
 

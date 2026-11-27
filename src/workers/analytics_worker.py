@@ -5,8 +5,8 @@ from src.queues import RedisAnalyticsQueue
 from src.workers.base import Worker
 from src.service import AnalyticService
 
-class  AnalyticsWorker(Worker):
 
+class AnalyticsWorker(Worker):
     def run(self):
         print("worker запущен")
         while True:

@@ -18,7 +18,6 @@ filter_dict = {
 
 
 class TaskDictRepository(BaseRepository):
-
     def __init__(self):
         self.tasks = {}
 
@@ -44,11 +43,11 @@ class TaskDictRepository(BaseRepository):
 
             for task in self.tasks.values():
                 if all(
-                    hasattr(task, attr_name) and filter_dict[op](getattr(task, attr_name), value)
+                    hasattr(task, attr_name)
+                    and filter_dict[op](getattr(task, attr_name), value)
                     for attr_name, value in kwargs.items()
                 ):
                     result.append(task)
-
 
         # for task in self.tasks.values():
         #     if all(

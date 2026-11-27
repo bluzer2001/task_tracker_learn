@@ -1,4 +1,4 @@
-__all__ = ("Task", )
+__all__ = ("Task",)
 
 from dataclasses import dataclass, field, fields
 from datetime import datetime

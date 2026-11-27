@@ -15,18 +15,10 @@ logging.debug(
     data,
 )
 
-logging.info(
-    "Task assigned to user"
-)
+logging.info("Task assigned to user")
 
-logging.warning(
-    "Blocked user attempted task assignment"
-)
+logging.warning("Blocked user attempted task assignment")
 
-logging.error(
-    "Failed to publish notification"
-)
+logging.error("Failed to publish notification")
 
-logging.critical(
-    "Database unavailable"
-)
+logging.critical("Database unavailable")

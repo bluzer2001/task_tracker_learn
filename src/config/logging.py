@@ -7,6 +7,7 @@ LOG_CONFIG = {
     "format": "%(asctime)s | %(name)s | %(processName)s | %(levelname)s | %(message)s",
 }
 
+
 def configure_logging():
     root_logger = logging.getLogger()
     root_logger.setLevel(logging.DEBUG)
@@ -28,4 +29,3 @@ def configure_logging():
 
     root_logger.addHandler(console_handler)
     root_logger.addHandler(file_handler)
-

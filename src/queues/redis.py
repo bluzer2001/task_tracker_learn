@@ -19,17 +19,22 @@ class RedisQueue(BaseQueue):
         logger.debug(
             "Сериализуем объект id=%s для очереди %s",
             object_to_send.id_,
-            self.queue_name
+            self.queue_name,
         )
         serialised_object = self.serializer_class.serialize(object_to_send)
         self.client.lpush(self.queue_name, serialised_object)
-        logger.info("Сообщение отправлено в очередь сериализованный объект id=%s", object_to_send.id_)
+        logger.info(
+            "Сообщение отправлено в очередь сериализованный объект id=%s",
+            object_to_send.id_,
+        )
 
     def consume(self):
         data = self.client.brpoplpush(self.queue_name, self.processing_queue_name)
         logger.debug("Получили данные из очереди %s", self.queue_name)
         deserialized_object = self.serializer_class.deserialize(data)
-        logger.info("Получили объект %s из очереди %s", deserialized_object.id_, self.queue_name)
+        logger.info(
+            "Получили объект %s из очереди %s", deserialized_object.id_, self.queue_name
+        )
         return deserialized_object
 
     def ack(self, object_to_ack):

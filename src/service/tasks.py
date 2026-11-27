@@ -7,9 +7,7 @@ from src.repositories.base import BaseRepository
 from datetime import datetime
 
 
-
 class TasksService:
-
     def __init__(self, repository: BaseRepository):
         self.repository = repository
 
@@ -33,7 +31,9 @@ class TasksService:
             raise EntityNotFound(Task, task_id)
         return task
 
-    def get_tasks_by_deadline(self, start_date: datetime | None = None, end_date: datetime | None= None):
+    def get_tasks_by_deadline(
+        self, start_date: datetime | None = None, end_date: datetime | None = None
+    ):
         tasks = self.repository.get_all()
         if start_date:
             tasks = filter(lambda task: task.deadline >= start_date, tasks)
@@ -53,6 +53,4 @@ class TasksService:
         return self.repository.update(task, commit=True)
 
     def delete(self, task_id: str) -> bool:
-        return  self.repository.delete(task_id)
-
-
+        return self.repository.delete(task_id)

@@ -1,19 +1,14 @@
-__all__ = ("UserMapper", )
+__all__ = ("UserMapper",)
 
 from src.models import User
 from src.database.models import UserModel
 
 
-
 class UserMapper:
-
     @staticmethod
     def to_model(user: User) -> UserModel:
         return UserModel(
-            id_=user.id_,
-            name=user.name,
-            is_blocked=user.is_blocked,
-            email=user.email
+            id_=user.id_, name=user.name, is_blocked=user.is_blocked, email=user.email
         )
 
     @staticmethod
@@ -30,10 +25,7 @@ class UserMapper:
     @staticmethod
     def to_entity(user: UserModel) -> User:
         return User(
-            id_=user.id_,
-            name=user.name,
-            is_blocked=user.is_blocked,
-            email=user.email
+            id_=user.id_, name=user.name, is_blocked=user.is_blocked, email=user.email
         )
 
     @staticmethod

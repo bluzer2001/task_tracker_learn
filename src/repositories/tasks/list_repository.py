@@ -7,7 +7,6 @@ from ..base import BaseRepository
 
 
 class TaskListRepository(BaseRepository):
-
     def __init__(self):
         self.tasks = []
 

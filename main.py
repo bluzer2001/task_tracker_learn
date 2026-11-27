@@ -1,4 +1,8 @@
-from src.repositories.tasks import TaskListRepository, TaskDictRepository, TaskAlchemyRepository
+from src.repositories.tasks import (
+    TaskListRepository,
+    TaskDictRepository,
+    TaskAlchemyRepository,
+)
 from src.service import TasksService
 from datetime import datetime
 
@@ -7,6 +11,7 @@ from src.database.sqllite import get_engine, session_factory
 from sqlalchemy import select
 from src.scripts.assigne_task import assign_to_user
 from src.models import Task
+
 
 def main():
     # repository = TaskListRepository()
@@ -73,6 +78,6 @@ def main():
     # engine = get_engine()
     # Base.metadata.create_all(engine)
 
-if __name__ == '__main__':
 
+if __name__ == "__main__":
     main()

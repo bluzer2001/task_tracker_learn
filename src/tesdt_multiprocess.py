@@ -1,11 +1,10 @@
 from time import sleep, time
 import multiprocessing
 
+
 def create_task(task_name):
     sleep(3)
     print(f"{task_name} выполнена")
-
-
 
 
 if __name__ == "__main__":

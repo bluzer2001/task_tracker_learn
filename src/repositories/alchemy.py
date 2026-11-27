@@ -13,7 +13,6 @@ from src.protocols import EntityType, Entity
 
 
 class AlchemyRepository(BaseRepository):
-
     def __init__(self, session: Session):
         self.session = session
 
@@ -78,7 +77,7 @@ class AlchemyRepository(BaseRepository):
         filters = []
         for column_name, value in kwargs.items():
             column = getattr(self.model_class, column_name)
-            filters.append(column==value)
+            filters.append(column == value)
         return filters
 
     def _add_has_deleted_to_kwargs(self, is_deleted: bool | None, filters: dict):

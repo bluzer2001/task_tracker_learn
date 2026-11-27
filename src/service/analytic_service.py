@@ -3,7 +3,6 @@ from src.models import AnalyticMessage
 
 
 class AnalyticService:
-
     def calc_analytics(self, message: AnalyticMessage):
         print("Обрабатываем полученное значение")
         sleep(4)

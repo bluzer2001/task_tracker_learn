@@ -6,7 +6,6 @@ from tests.session_for_test import session_factory
 
 
 class UserFactory(factory.Factory):
-
     class Meta:
         model = User
 
@@ -18,7 +17,6 @@ class UserFactory(factory.Factory):
 
 
 class UserAlchemyFactory(UserFactory, factory.alchemy.SQLAlchemyModelFactory):
-
     class Meta:
         model = AlchemyUser
         sqlalchemy_session_factory = session_factory

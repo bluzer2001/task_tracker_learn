@@ -4,6 +4,7 @@ from src.exceptions import TaskNotFoundError, UserNotFoundError, UserBlockedErro
 from tests.factories import TaskAlchemyFactory, UserAlchemyFactory
 import uuid
 
+
 def test_assign_to_user_success(task_assignment_service):
     task = TaskAlchemyFactory()
     user = UserAlchemyFactory(is_blocked=False)

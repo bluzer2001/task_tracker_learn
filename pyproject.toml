@@ -9,10 +9,19 @@ dependencies = [
     "faker>=40.19.1",
     "fastapi>=0.141.1",
     "httpx>=0.28.1",
+    "pwdlib[argon2]>=0.4.2",
+    "pyjwt>=2.15.1",
     "pytest>=9.0.3",
     "python-dotenv>=1.2.2",
+    "python-multipart>=0.0.34",
     "redis>=8.1.0",
     "ruff>=0.15.16",
     "sqlalchemy>=2.0.50",
     "uvicorn>=0.53.0",
 ]
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+select = ["E501"]

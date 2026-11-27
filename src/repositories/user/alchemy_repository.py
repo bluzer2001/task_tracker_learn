@@ -1,4 +1,4 @@
-__all__ = ("UserAlchemyRepository", )
+__all__ = ("UserAlchemyRepository",)
 
 
 from src.adapters.mappers import UserMapper
@@ -9,4 +9,3 @@ from ..alchemy import AlchemyRepository
 class UserAlchemyRepository(AlchemyRepository):
     model_class = AlchemyUser
     mapper = UserMapper
-

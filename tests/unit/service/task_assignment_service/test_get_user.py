@@ -18,5 +18,3 @@ def test_get_user_success(task_assignment_service):
     assert user.email == result_user.email
     assert user.name == result_user.name
     assert user.is_blocked == result_user.is_blocked
-
-

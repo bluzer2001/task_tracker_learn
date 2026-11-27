@@ -1,5 +1,3 @@
-
-
 class TaskException(Exception):
     pass
 

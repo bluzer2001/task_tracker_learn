@@ -7,13 +7,15 @@ from src.queues import BaseQueue
 
 logger = logging.getLogger(__name__)
 
-class TaskAssignmentService:
 
-    def __init__(self,
-                 task_repo: BaseRepository,
-                 user_repo: UserAlchemyRepository,
-                 notification_queue: BaseQueue,
-                 analytic_message_queue: BaseQueue):
+class TaskAssignmentService:
+    def __init__(
+        self,
+        task_repo: BaseRepository,
+        user_repo: UserAlchemyRepository,
+        notification_queue: BaseQueue,
+        analytic_message_queue: BaseQueue,
+    ):
         self.user_repo = user_repo
         self.task_repo = task_repo
         self.notification_queue = notification_queue
@@ -36,9 +38,11 @@ class TaskAssignmentService:
         logger.debug(
             "Уведомление по задаче task_id=%s отправлено в очередь %s",
             task_id,
-            self.notification_queue.queue_name
+            self.notification_queue.queue_name,
         )
-        self.analytic_message_queue.publish(AnalyticMessage(event_name="назначана задача", user_id=str(user_id)))
+        self.analytic_message_queue.publish(
+            AnalyticMessage(event_name="назначана задача", user_id=str(user_id))
+        )
         return task
 
     def _get_task(self, task_id: str) -> Task:
@@ -61,5 +65,7 @@ class TaskAssignmentService:
 
     def _check_user_blocked(self, user: User):
         if user.is_blocked:
-            logger.warning("Попытка назначить задачу на заблокированного пользователя %s", user.id_)
+            logger.warning(
+                "Попытка назначить задачу на заблокированного пользователя %s", user.id_
+            )
             raise UserBlockedError

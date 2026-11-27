@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
-class BaseQueue(ABC):
 
+class BaseQueue(ABC):
     @abstractmethod
     def publish(self, obj):
         pass

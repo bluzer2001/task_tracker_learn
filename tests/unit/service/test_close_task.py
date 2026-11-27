@@ -35,6 +35,6 @@ def test_get_active_tasks():
 
     result_tasks = service.get_active_tasks()
 
-    assert set(task.id_ for task in active_tasks) == set(task.id_ for task in result_tasks)
-
-
+    assert set(task.id_ for task in active_tasks) == set(
+        task.id_ for task in result_tasks
+    )

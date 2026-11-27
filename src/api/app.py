@@ -11,9 +11,7 @@ routers = [
     user_router,
 ]
 
-handlers = {
-    EntityNotFound: entity_not_found_handler
-}
+handlers = {EntityNotFound: entity_not_found_handler}
 
 for router in routers:
     app.include_router(router)
@@ -21,8 +19,7 @@ for router in routers:
 for error, handler in handlers.items():
     app.add_exception_handler(error, handler)
 
+
 @app.get("/")
 def read_root():
     return {"Hello": "World"}
-
-

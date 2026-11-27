@@ -4,8 +4,9 @@ from src.protocols import EntityType, Entity
 
 
 class Mapper:
-
-    def __init__(self, model_class: Type[Base], entity_class: EntityType, fields: tuple[str, ...]):
+    def __init__(
+        self, model_class: Type[Base], entity_class: EntityType, fields: tuple[str, ...]
+    ):
         self._model_class = model_class
         self._entity_class = entity_class
         self.fields = fields

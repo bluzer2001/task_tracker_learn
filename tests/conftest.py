@@ -1,6 +1,7 @@
 import pytest
 from starlette.testclient import TestClient
 
+from database.sqllite import get_session
 from src.database.models import Base
 from tests.session_for_test import engine, session_factory
 
@@ -16,10 +17,6 @@ def setup_database():
     yield
     Base.metadata.drop_all(engine)
 
-@pytest.fixture
-def api_client():
-    with TestClient(app) as client:
-        yield client
 
 @pytest.fixture
 def session():
@@ -29,6 +26,23 @@ def session():
     finally:
         session.rollback()
         session.close()
+
+
+@pytest.fixture
+def api_client():
+    def get_session_override():
+        session = session_factory()
+        try:
+            yield session
+        finally:
+            session.close()
+
+    app.dependency_overrides[get_session] = get_session_override
+    try:
+        with TestClient(app) as client:
+            yield client
+    finally:
+        app.dependency_overrides.clear()
 
 
 @pytest.fixture

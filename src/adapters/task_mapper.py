@@ -1,12 +1,10 @@
-__all__ = ("TaskMapper", )
+__all__ = ("TaskMapper",)
 
 from src.models import Task
 from src.database.models import TaskModel
 
 
-
 class TaskMapper:
-
     @staticmethod
     def to_model(entity: Task) -> TaskModel:
         return TaskModel(
@@ -15,13 +13,13 @@ class TaskMapper:
             is_closed=entity.is_closed,
             deadline=entity.deadline,
             tags=entity.tags,
-            assignee_id=entity.assignee_id
+            assignee_id=entity.assignee_id,
         )
 
     @staticmethod
     def many_to_model(entitties: list[Task]):
         return [TaskMapper.to_model(entity) for entity in entitties]
-    
+
     @staticmethod
     def update_model(entity: Task, model: TaskModel):
         model.name = entity.name
@@ -29,7 +27,6 @@ class TaskMapper:
         model.deadline = entity.deadline
         model.assignee_id = entity.assignee_id
         model.tags = entity.tags
-        
 
     @staticmethod
     def to_entity(model: TaskModel) -> Task:

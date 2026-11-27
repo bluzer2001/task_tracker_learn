@@ -8,7 +8,6 @@ from tests.session_for_test import session_factory
 
 
 class TaskFactory(factory.Factory):
-
     class Meta:
         model = Task
 
@@ -22,7 +21,6 @@ class TaskFactory(factory.Factory):
 
 
 class TaskAlchemyFactory(TaskFactory, factory.alchemy.SQLAlchemyModelFactory):
-
     class Meta:
         model = AlchemyTask
         sqlalchemy_session_factory = session_factory
@@ -30,7 +28,6 @@ class TaskAlchemyFactory(TaskFactory, factory.alchemy.SQLAlchemyModelFactory):
 
     id_ = factory.LazyFunction(uuid.uuid4)
     assignee_id = factory.lazy_attribute(lambda _: UserAlchemyFactory().id_)
-
 
 
 if __name__ == "__main__":

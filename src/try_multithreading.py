@@ -2,7 +2,6 @@ from time import sleep, time
 import threading
 
 
-
 def create_task(task_name):
     sleep(3)
     print(f"{task_name} выполнена")

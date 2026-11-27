@@ -11,6 +11,7 @@ from time import time
 
 configure_logging()
 
+
 def assign_to_user():
     # with session_factory() as session:
     session = session_factory()
@@ -19,7 +20,12 @@ def assign_to_user():
 
     notification_queue = RedisNotificationsQueue(redis_client, NOTIFICATION_QUEUE)
     analytic_message_queue = RedisNotificationsQueue(redis_client, ANALYSIS_QUEUE)
-    task_user_service = TaskAssignmentService(task_repo, user_repo, notification_queue, analytic_message_queue=analytic_message_queue)
+    task_user_service = TaskAssignmentService(
+        task_repo,
+        user_repo,
+        notification_queue,
+        analytic_message_queue=analytic_message_queue,
+    )
 
     user = User(name="test_user", email="example")
     task = Task(name="test_task")
@@ -37,6 +43,7 @@ def assign_to_user():
 
 if __name__ == "__main__":
     from time import sleep
+
     while True:
         assign_to_user()
         sleep(2)
