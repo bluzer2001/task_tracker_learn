@@ -1,9 +1,9 @@
 from abc import abstractmethod
 
 from pydantic._internal import _generate_schema
-from sqlalchemy import select, and_
+from sqlalchemy import select, and_, Result
 from sqlalchemy.orm import Session
-from typing import Type
+from typing import Type, Iterable
 
 from src.exceptions import EntityNotFound
 from src.adapters.base import Mapper
@@ -53,17 +53,13 @@ class AlchemyRepository(BaseRepository):
         return entity
 
     def filter(self, is_deleted: bool | None = None, **kwargs):
-
-        stmt = select(self.model_class)
-
-        self._add_has_deleted_to_kwargs(is_deleted, kwargs)
-        filters = self._generate_filters(kwargs)
-        if filters:
-            stmt = stmt.where(and_(*filters))
-
-        result = self.session.execute(stmt)
-        models = result.scalars().all()
+        models = self._filter(is_deleted=is_deleted, **kwargs).scalars().all()
         return self.mapper.many_to_entities(models)
+
+    def get_by(self, is_deleted: bool | None = None, **kwargs):
+        model = self._filter(is_deleted=is_deleted, **kwargs).scalar_one()
+        return self.mapper.to_entity(model)
+
 
     def delete(self, id_: str):
         model = self.session.get(self.model_class, id_)
@@ -80,9 +76,22 @@ class AlchemyRepository(BaseRepository):
             filters.append(column == value)
         return filters
 
-    def _add_has_deleted_to_kwargs(self, is_deleted: bool | None, filters: dict):
-
+    def _add_has_deleted_to_kwargs(
+        self, is_deleted: bool | None, filters: dict
+    ):
         if is_deleted is not None:
             filters["is_deleted"] = is_deleted
         else:
             filters["is_deleted"] = False
+
+    def _filter(
+        self, is_deleted: bool | None = None, **kwargs
+    ) -> Result[tuple[Base]]:
+        stmt = select(self.model_class)
+
+        self._add_has_deleted_to_kwargs(is_deleted, kwargs)
+        filters = self._generate_filters(kwargs)
+        if filters:
+            stmt = stmt.where(and_(*filters))
+
+        return self.session.execute(stmt)

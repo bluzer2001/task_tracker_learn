@@ -36,7 +36,7 @@ class TokenService:
         payload = {
             "sub": str(user_id),
             "iat": dt_now,
-            "exp": dt_now + timedelta(minutes=self.access_token_minutes),
+            "exp": dt_now + timedelta(minutes=int(self.access_token_minutes)),
             "iss": self.issuer,
             "aud": self.audience,
             "jti": str(uuid.uuid4()),
@@ -44,7 +44,7 @@ class TokenService:
         }
         return jwt.encode(payload, self.secret_key, algorithm=self.algorithm)
 
-    def verify_access_token(self, access_token: str):
+    def verify_access_token(self, access_token: str) -> uuid.UUID:
         payload = jwt.decode(
             access_token,
             self.secret_key,
@@ -66,3 +66,4 @@ class TokenService:
 
         if payload["token_type"] != "access":
             raise InvalidTokenTypeError("Invalid token type")
+        return uuid.UUID(payload["sub"])
